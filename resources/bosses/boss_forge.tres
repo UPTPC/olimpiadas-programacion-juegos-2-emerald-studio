@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="BossData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/scripts/boss_data.gd" id="1_b"]
+
+[resource]
+script = ExtResource("1_b")
+boss_id = "boss_forge"
+display_name = "Autómata Cobalto"
+max_hp = 10
+phase_2_threshold = 0.66
+phase_3_threshold = 0.33
+move_speed_p1 = 250.0
+move_speed_p2 = 330.0
+move_speed_p3 = 405.0
+jump_velocity = -580.0
+counter_chance_p1 = 0.4
+counter_chance_p2 = 0.65
+counter_chance_p3 = 0.82
+shield_cooldown_p2 = 4.2
+slam_cooldown_p3 = 3.5
+accent_color = Color(0.28, 0.84, 0.98, 1)
+orb_burst_count_p3 = 3

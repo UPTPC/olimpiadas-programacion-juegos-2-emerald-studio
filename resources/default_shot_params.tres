@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ShotParams" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/scripts/shot_params.gd" id="1_sp"]
+
+[resource]
+script = ExtResource("1_sp")
+min_shot_speed = 620.0
+max_shot_speed = 1180.0
+curve_shot_speed = 900.0
+counter_shot_speed = 980.0
+max_charge_time = 0.85
+ball_gravity = 680.0
+charged_gravity_scale = 0.38
+curve_gravity_scale = 0.22
+curve_magnus_accel = 420.0
+bounce_restitution = 0.84
+floor_friction = 0.92
+max_speed = 1350.0
+recall_speed = 1500.0
+recall_cooldown = 0.45
+ball_hop_velocity = -540.0

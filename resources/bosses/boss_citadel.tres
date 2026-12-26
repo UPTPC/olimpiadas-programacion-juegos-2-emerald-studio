@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="BossData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/scripts/boss_data.gd" id="1_b"]
+
+[resource]
+script = ExtResource("1_b")
+boss_id = "boss_citadel"
+display_name = "Guardián Esmeralda"
+max_hp = 8
+phase_2_threshold = 0.66
+phase_3_threshold = 0.33
+move_speed_p1 = 220.0
+move_speed_p2 = 295.0
+move_speed_p3 = 365.0
+jump_velocity = -550.0
+counter_chance_p1 = 0.32
+counter_chance_p2 = 0.55
+counter_chance_p3 = 0.76
+shield_cooldown_p2 = 5.0
+slam_cooldown_p3 = 4.2
+accent_color = Color(0.17, 0.9, 0.61, 1)
+orb_burst_count_p3 = 2

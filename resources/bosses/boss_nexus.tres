@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="BossData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/scripts/boss_data.gd" id="1_b"]
+
+[resource]
+script = ExtResource("1_b")
+boss_id = "boss_nexus"
+display_name = "Archivirus Smaragdus"
+max_hp = 12
+phase_2_threshold = 0.66
+phase_3_threshold = 0.33
+move_speed_p1 = 275.0
+move_speed_p2 = 360.0
+move_speed_p3 = 435.0
+jump_velocity = -600.0
+counter_chance_p1 = 0.48
+counter_chance_p2 = 0.72
+counter_chance_p3 = 0.88
+shield_cooldown_p2 = 3.6
+slam_cooldown_p3 = 3.0
+accent_color = Color(0.96, 0.28, 0.44, 1)
+orb_burst_count_p3 = 4

@@ -1,0 +1,25 @@
+# Godot 4+ specific ignores
+.godot/
+.nomedia
+
+# Godot-specific ignores
+*.translation
+export_presets.cfg
+exports/
+build/
+
+# Mono / .NET (por si se usa en el futuro)
+.mono/
+data_*/
+mono_crash.*.json
+
+# Sistema operativo / editores
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.log
+*.swp
+*~
+.vscode/
+.idea/

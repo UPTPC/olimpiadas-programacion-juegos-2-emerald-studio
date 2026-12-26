@@ -1,0 +1,36 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/actors/patrol_drone.gd" id="1_e"]
+[ext_resource type="Script" path="res://scripts/combat/hurtbox.gd" id="2_h"]
+[ext_resource type="Script" path="res://scripts/combat/hitbox.gd" id="3_hb"]
+
+[sub_resource type="CircleShape2D" id="Circle_body"]
+radius = 16.0
+
+[sub_resource type="CircleShape2D" id="Circle_hurt"]
+radius = 20.0
+
+[node name="PatrolDrone" type="CharacterBody2D" groups=["enemy"]]
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("1_e")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("Circle_body")
+
+[node name="Hurtbox" type="Area2D" parent="."]
+script = ExtResource("2_h")
+team = "enemy"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("Circle_hurt")
+
+[node name="ContactHitbox" type="Area2D" parent="."]
+script = ExtResource("3_hb")
+team = "enemy"
+damage = 1
+hit_type = "hazard"
+knockback_force = 280.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ContactHitbox"]
+shape = SubResource("Circle_body")

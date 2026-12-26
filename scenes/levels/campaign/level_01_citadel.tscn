@@ -1,0 +1,8 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/levels/level_01_citadel.gd" id="1_l"]
+[ext_resource type="Resource" path="res://resources/levels/lvl_01_citadel.tres" id="2_d"]
+
+[node name="Level01Citadel" type="Node2D"]
+script = ExtResource("1_l")
+level_data = ExtResource("2_d")

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="LevelData" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://resources/scripts/level_data.gd" id="1_ld"]
+[ext_resource type="Resource" path="res://resources/palettes/emerald_citadel.tres" id="2_p"]
+[ext_resource type="Resource" path="res://resources/default_shot_params.tres" id="3_s"]
+
+[resource]
+script = ExtResource("1_ld")
+id = "arena_01_citadel"
+index = 0
+title = "Ciudadela Esmeralda"
+subtitle = "Arena Equilibrada"
+is_versus = true
+scene_path = "res://scenes/levels/versus/arena_01_citadel.tscn"
+palette = ExtResource("2_p")
+shot_params = ExtResource("3_s")
+unlock_index = 0
+par_time_seconds = 60.0

@@ -22,7 +22,30 @@ Videojuego 2D de plataformas y acción estilizada que reinventa la dinámica de 
 - **URL de despliegue en vivo:** *(Colocar aquí el enlace del despliegue cuando esté disponible)*
 
 # Tecnologia Utilizada
-- *(Indicar lenguajes, frameworks, bases de datos y herramientas utilizadas por el equipo)*
+- **Motor:** Godot Engine `4.7.2-stable` (`GL Compatibility`, `1280×720` 16:9, `canvas_items / expand`).
+- **Lenguaje:** GDScript modular desacoplado por señales y recursos (`Resource` / `.tres`).
+- **Arte y Audio:** Siluetas vectoriales/procedurales originales y síntesis PCM procedural interna (`ProceduralAudio`), sin recursos de terceros con derechos restringidos.
+- **Persistencia:** `ConfigFile` local (`user://save.cfg`) para ajustes de audio, pantalla, VSync, reasignación de teclas, desbloqueos y mejores tiempos.
+- **Control de versiones:** Git y GitHub con flujo por ramas (`feat/*` → `avance` → `main`).
+
+## Cómo Ejecutar y Probar
+1. Abre **Godot 4.7.2-stable** e importa `project.godot`.
+2. Pulsa **F5** para iniciar desde el *Splash* de Emerald Studio.
+3. **Pruebas automatizadas *headless*:**
+   ```powershell
+   & "C:\Godot\Godot_v4.7.2-stable_win64_console.exe" --headless --path "." "res://scripts/utils/smoke_test_runner.tscn"
+   & "C:\Godot\Godot_v4.7.2-stable_win64_console.exe" --headless --path "." "res://scripts/utils/regression_test.tscn"
+   ```
+
+## Controles Principales
+- **P1 (Teclado / Ratón / Gamepad 0):** `A/D` mover, `W/Espacio` saltar, `F` o Clic Izq. cargar tiro / atajar, `G` o Clic Der. *Recall* / escudo, `E/Shift` tiro con efecto / dash de despeje.
+- **P2 (Teclado compartido / Gamepad 1):** `Flechas` mover y saltar, `J` acción, `K` escudo / recall, `L` efecto / despeje.
+- **Pausa:** `Esc` o `P` (`Start` en gamepad).
+
+## Documentación Técnica
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — autoloads, capas físicas y sistema anti-*softlock*.
+- [docs/ART_AUDIO_GUIDE.md](docs/ART_AUDIO_GUIDE.md) — reemplazo modular de sprites y audio.
+- [docs/QA_CHECKLIST.md](docs/QA_CHECKLIST.md) — matriz de pruebas de QA.
 
 ---
 

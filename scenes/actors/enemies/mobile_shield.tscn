@@ -1,0 +1,40 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/actors/mobile_shield.gd" id="1_e"]
+[ext_resource type="Script" path="res://scripts/combat/hurtbox.gd" id="2_h"]
+[ext_resource type="Script" path="res://scripts/combat/hitbox.gd" id="3_hb"]
+
+[sub_resource type="RectangleShape2D" id="Rect_body"]
+size = Vector2(34, 46)
+
+[sub_resource type="RectangleShape2D" id="Rect_hurt"]
+size = Vector2(44, 52)
+
+[node name="MobileShield" type="CharacterBody2D" groups=["enemy"]]
+collision_layer = 16
+collision_mask = 1
+script = ExtResource("1_e")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("Rect_body")
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 512
+collision_mask = 0
+script = ExtResource("2_h")
+team = "enemy"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("Rect_hurt")
+
+[node name="ContactHitbox" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 512
+script = ExtResource("3_hb")
+team = "enemy"
+damage = 1
+hit_type = "hazard"
+knockback_force = 300.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ContactHitbox"]
+shape = SubResource("Rect_body")

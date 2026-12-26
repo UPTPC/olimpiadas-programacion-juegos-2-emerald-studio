@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/levels/versus_arena.gd" id="1_a"]
+[ext_resource type="Resource" path="res://resources/levels/arena_03_nexus.tres" id="2_d"]
+
+[node name="Arena03Nexus" type="Node2D"]
+script = ExtResource("1_a")
+level_data = ExtResource("2_d")
+is_versus_arena = true
+arena_style = 2

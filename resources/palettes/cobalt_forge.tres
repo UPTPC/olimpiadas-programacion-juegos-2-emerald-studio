@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="PaletteData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/scripts/palette_data.gd" id="1_p"]
+
+[resource]
+script = ExtResource("1_p")
+theme_name = "Forja Cobalto"
+sky_top = Color(0.045, 0.06, 0.11, 1)
+sky_bottom = Color(0.11, 0.15, 0.24, 1)
+far_silhouette = Color(0.07, 0.095, 0.155, 1)
+mid_silhouette = Color(0.11, 0.135, 0.2, 1)
+terrain_fill = Color(0.075, 0.08, 0.11, 1)
+terrain_rim = Color(0.28, 0.84, 0.98, 1)
+platform_fill = Color(0.16, 0.13, 0.11, 1)
+accent_primary = Color(0.28, 0.84, 0.98, 1)
+accent_secondary = Color(0.92, 0.68, 0.32, 1)
+hazard_color = Color(1, 0.42, 0.22, 1)
+ambient_particle_color = Color(0.45, 0.88, 1, 0.42)
+vignette_strength = 0.46
+music_theme_id = 1

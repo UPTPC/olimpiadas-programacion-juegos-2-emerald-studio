@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="LevelData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://resources/scripts/level_data.gd" id="1_ld"]
+[ext_resource type="Resource" path="res://resources/palettes/crimson_nexus.tres" id="2_p"]
+[ext_resource type="Resource" path="res://resources/bosses/boss_nexus.tres" id="3_b"]
+[ext_resource type="Resource" path="res://resources/default_shot_params.tres" id="4_s"]
+
+[resource]
+script = ExtResource("1_ld")
+id = "lvl_03_nexus"
+index = 2
+title = "Nexo Cibernético Carmesí"
+subtitle = "Láseres y Plataformas Efímeras"
+is_versus = false
+scene_path = "res://scenes/levels/campaign/level_03_nexus.tscn"
+palette = ExtResource("2_p")
+boss_data = ExtResource("3_b")
+shot_params = ExtResource("4_s")
+unlock_index = 2
+par_time_seconds = 110.0

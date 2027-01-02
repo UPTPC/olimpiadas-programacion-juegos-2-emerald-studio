@@ -35,7 +35,8 @@ GitHub Pages no envía cabeceras `COOP/COEP`. Por eso `export_presets.cfg` expor
 
 ---
 
-## Notas para probar en celular
+## Notas para probar en celular y guardado independiente
+- **Progreso independiente por jugador:** En Godot Web (HTML5), `user://save.cfg` se guarda automáticamente en el **IndexedDB local del navegador de cada visitante**. No existe sesión compartida: cada persona que abra el enlace tiene sus propios niveles desbloqueados, mejores tiempos, volúmenes y preferencia de controles táctiles.
 - Gira el teléfono en **horizontal (landscape)** para mayor comodidad.
 - Los **controles táctiles** (joystick + botones `TIRO` con arrastre para apuntar, `SALTO`, `RECALL`, `CURVA` y `||` Pausa) se muestran automáticamente en pantallas táctiles.
 - Si quieres forzarlos o desactivarlos, entra en **Ajustes → Controles táctiles** (`Auto (móvil)` / `Siempre visibles` / `Ocultos`).

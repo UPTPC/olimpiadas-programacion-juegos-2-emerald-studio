@@ -64,11 +64,17 @@ func _ready() -> void:
 	cam.limit_bottom = 820
 	add_child(cam)
 
-	# HUD, Pausa y Fin
+	# HUD, Controles Tactiles (movil), Pausa y Fin
 	hud = GameHUD.new()
 	add_child(hud)
+	var touch_ui := TouchControls.new()
+	add_child(touch_ui)
 	pause_menu = PauseMenu.new()
 	add_child(pause_menu)
+	touch_ui.pause_pressed.connect(func() -> void:
+		if not _match_ended:
+			pause_menu.toggle_pause()
+	)
 	end_screen = EndScreen.new()
 	add_child(end_screen)
 

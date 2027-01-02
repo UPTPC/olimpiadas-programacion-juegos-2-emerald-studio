@@ -12,6 +12,7 @@ var music_volume: float = 0.65
 var sfx_volume: float = 0.85
 var fullscreen: bool = false
 var vsync_enabled: bool = true
+var touch_controls_mode: String = "auto" # "auto", "on", "off"
 var unlocked_level_index: int = 0
 var best_times: Dictionary = {}
 var key_rebinds: Dictionary = {}
@@ -159,6 +160,17 @@ func record_best_time(level_id: String, seconds: float) -> void:
 func get_best_time(level_id: String) -> float:
 	return float(best_times.get(level_id, -1.0))
 
+func should_show_touch_controls() -> bool:
+	if touch_controls_mode == "on":
+		return true
+	if touch_controls_mode == "off":
+		return false
+	if OS.has_feature("mobile") or OS.has_feature("web_android") or OS.has_feature("web_ios"):
+		return true
+	if not OS.has_feature("headless"):
+		return DisplayServer.is_touchscreen_available()
+	return false
+
 func save_data() -> void:
 	var cfg := ConfigFile.new()
 	cfg.set_value("audio", "master", master_volume)
@@ -166,6 +178,7 @@ func save_data() -> void:
 	cfg.set_value("audio", "sfx", sfx_volume)
 	cfg.set_value("display", "fullscreen", fullscreen)
 	cfg.set_value("display", "vsync", vsync_enabled)
+	cfg.set_value("controls", "touch_mode", touch_controls_mode)
 	cfg.set_value("progress", "unlocked_level_index", unlocked_level_index)
 	cfg.set_value("progress", "best_times", best_times)
 	cfg.set_value("controls", "rebinds", key_rebinds)
@@ -180,6 +193,7 @@ func load_data() -> void:
 	sfx_volume = clampf(float(cfg.get_value("audio", "sfx", 0.85)), 0.0, 1.0)
 	fullscreen = bool(cfg.get_value("display", "fullscreen", false))
 	vsync_enabled = bool(cfg.get_value("display", "vsync", true))
+	touch_controls_mode = str(cfg.get_value("controls", "touch_mode", "auto"))
 	unlocked_level_index = maxi(0, int(cfg.get_value("progress", "unlocked_level_index", 0)))
 	var bt: Variant = cfg.get_value("progress", "best_times", {})
 	if bt is Dictionary:

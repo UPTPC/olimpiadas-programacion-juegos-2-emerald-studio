@@ -83,6 +83,25 @@ func _ready() -> void:
 	)
 	left.add_child(chk_vs)
 
+	var t_row := HBoxContainer.new()
+	t_row.add_theme_constant_override("separation", 10)
+	left.add_child(t_row)
+	var t_lbl := Label.new()
+	t_lbl.text = "Controles táctiles"
+	t_row.add_child(t_lbl)
+	var t_opt := OptionButton.new()
+	t_opt.add_item("Auto (móvil)", 0)
+	t_opt.add_item("Siempre visibles", 1)
+	t_opt.add_item("Ocultos", 2)
+	var modes: Array[String] = ["auto", "on", "off"]
+	t_opt.selected = maxi(0, modes.find(SaveManager.touch_controls_mode))
+	t_opt.item_selected.connect(func(idx: int) -> void:
+		SaveManager.touch_controls_mode = modes[clampi(idx, 0, 2)]
+		SaveManager.save_data()
+		SaveManager.settings_changed.emit()
+	)
+	t_row.add_child(t_opt)
+
 	# Controles / Rebind
 	var right := VBoxContainer.new()
 	right.size_flags_horizontal = Control.SIZE_EXPAND_FILL

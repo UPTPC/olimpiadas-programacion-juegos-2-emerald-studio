@@ -9,13 +9,17 @@ signal recalled
 
 @export var shot_params: ShotParams
 @export var radius: float = 13.0
+@export var default_bounces_per_shot: int = 5
 
 var is_held: bool = false
 var holder: Node2D = null
 var is_recalling: bool = false
 var recall_target: Node2D = null
+var owner_player: Node2D = null
+var bounces_left: int = 0
+var was_ejected_by_hit: bool = false
 
-var shot_type: String = "normal"   # "normal", "charged", "curve", "counter"
+var shot_type: String = "normal"   # "normal", "charged", "curve", "counter", "ejected"
 var owner_team: String = "shooter" # "shooter", "goalie", "neutral"
 var hostile_to_team: String = ""   # "" cuando no dana jugadores
 var damage: int = 1
@@ -37,15 +41,41 @@ func attach_to(actor: Node2D) -> void:
 	is_held = true
 	is_recalling = false
 	holder = actor
+	owner_player = actor
 	recall_target = null
 	velocity = Vector2.ZERO
 	hostile_to_team = ""
+	bounces_left = 0
+	was_ejected_by_hit = false
 	power_ratio = 0.0
 	trail_points.clear()
 
 func detach() -> void:
 	is_held = false
 	holder = null
+
+func eject_from_hit(direction: Vector2, speed: float = 680.0) -> void:
+	## Proyeccion del balon cuando el jugador recibe un impacto enemigo/proyectil.
+	var dir := direction.normalized()
+	if dir.length_squared() < 0.01:
+		dir = Vector2(-1.0, -0.5).normalized()
+	else:
+		dir = Vector2(dir.x, minf(dir.y, -0.35)).normalized()
+	is_held = false
+	is_recalling = false
+	holder = null
+	recall_target = null
+	shot_type = "ejected"
+	owner_team = "neutral"
+	hostile_to_team = ""
+	was_ejected_by_hit = true
+	bounces_left = 3
+	power_ratio = 0.6
+	glow_color = Color(1.0, 0.42, 0.25, 1.0)
+	velocity = dir * speed
+	_ignore_pickup_timer = 0.35
+	GameFeel.spawn_ring(get_parent(), global_position, glow_color, 48.0, 0.22)
+	GameFeel.spawn_burst(get_parent(), global_position, glow_color, 12, 240.0, 3.6)
 
 func launch(direction: Vector2, charge_ratio: float, kind: String, team_name: String) -> void:
 	var dir := direction.normalized()
@@ -57,6 +87,8 @@ func launch(direction: Vector2, charge_ratio: float, kind: String, team_name: St
 	shot_type = kind
 	owner_team = team_name
 	power_ratio = clampf(charge_ratio, 0.0, 1.0)
+	bounces_left = default_bounces_per_shot
+	was_ejected_by_hit = false
 	_ignore_pickup_timer = 0.14
 	spin_dir = -signf(dir.x) if absf(dir.x) > 0.1 else 1.0
 
@@ -110,6 +142,7 @@ func start_recall(target: Node2D) -> void:
 	is_recalling = true
 	recall_target = target
 	hostile_to_team = ""
+	was_ejected_by_hit = false
 	shot_type = "normal"
 	glow_color = Color(0.17, 0.90, 0.61, 1.0)
 	recalled.emit()
@@ -127,6 +160,8 @@ func reset_to(pos: Vector2) -> void:
 	holder = null
 	velocity = Vector2.ZERO
 	hostile_to_team = ""
+	bounces_left = 0
+	was_ejected_by_hit = false
 	shot_type = "normal"
 	glow_color = Color(0.17, 0.90, 0.61, 1.0)
 	trail_points.clear()
@@ -188,7 +223,14 @@ func _physics_process(delta: float) -> void:
 			AudioManager.play_sfx("bounce", 0.08, -4.0)
 			GameFeel.spawn_burst(get_parent(), collision.get_position(), glow_color, 5, 130.0, 2.5)
 			bounced.emit(collision.get_position(), normal)
-		if velocity.length() < 260.0 and shot_type != "normal":
+		if bounces_left > 0:
+			bounces_left -= 1
+			if bounces_left <= 0:
+				hostile_to_team = ""
+				if shot_type != "ejected":
+					shot_type = "normal"
+					glow_color = Color(0.17, 0.90, 0.61, 1.0)
+		if velocity.length() < 260.0 and shot_type != "normal" and shot_type != "ejected":
 			shot_type = "normal"
 			hostile_to_team = ""
 			glow_color = Color(0.17, 0.90, 0.61, 1.0)

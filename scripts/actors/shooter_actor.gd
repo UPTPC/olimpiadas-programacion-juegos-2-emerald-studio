@@ -7,11 +7,19 @@ extends ActorBase
 signal shot_fired(shot_type: String, power_ratio: float)
 signal charge_changed(ratio: float)
 signal recall_cooldown_changed(ratio: float)
+signal ball_ejected_by_hit
+signal ball_collected
 
 @export var shot_params: ShotParams
 @export var ball_path: NodePath
 
 var ball: BallActor = null
+var active_ball: BallActor:
+	get:
+		return ball
+var has_ball: bool:
+	get:
+		return ball != null and ball.is_held and ball.holder == self
 var is_charging: bool = false
 var charge_time: float = 0.0
 var action_lock_timer: float = 0.0
@@ -111,6 +119,37 @@ func _physics_process(delta: float) -> void:
 
 	_sync_visual(delta)
 
+func collect_ball() -> void:
+	if ball == null:
+		return
+	ball.attach_to(self)
+	ball_collected.emit()
+
+func start_recall() -> bool:
+	if ball == null or ball.is_held or recall_cd_timer > 0.0:
+		return false
+	ball.start_recall(self)
+	recall_cd_timer = shot_params.recall_cooldown
+	AudioManager.play_sfx("recall")
+	GameFeel.spawn_ring(get_parent(), global_position, Color(0.17, 0.90, 0.61), 46.0, 0.22)
+	return true
+
+func take_damage(info: DamageInfo) -> void:
+	var had_ball: bool = has_ball or (ball != null and not ball.is_held and not ball.is_recalling and global_position.distance_to(ball.global_position) < 64.0 and not ball.was_ejected_by_hit)
+	var prev_hp: int = hp
+	super.take_damage(info)
+	if hp < prev_hp and had_ball and ball != null and info.hit_type != "spike":
+		is_charging = false
+		charge_time = 0.0
+		charge_changed.emit(0.0)
+		var eject_dir := info.knockback.normalized()
+		if eject_dir.length_squared() < 0.01:
+			eject_dir = Vector2(facing, -0.55).normalized()
+		else:
+			eject_dir = Vector2(signf(eject_dir.x) if absf(eject_dir.x) > 0.1 else facing, -0.55).normalized()
+		ball.eject_from_hit(eject_dir, 660.0)
+		ball_ejected_by_hit.emit()
+
 func _process_player(delta: float) -> void:
 	input_provider.update_mouse_state(self)
 	var move_x: float = input_provider.get_move_x()
@@ -125,25 +164,25 @@ func _process_player(delta: float) -> void:
 		velocity.y *= 0.68
 
 	aim_dir = input_provider.get_aim_direction(global_position + Vector2(0, -10), facing)
-	if absf(aim_dir.x) > 0.15 and input_provider.using_mouse:
-		facing = signf(aim_dir.x)
 
 	# Recall (invocar balon de vuelta - evita softlocks)
 	if input_provider.is_secondary_just_pressed() and ball != null and recall_cd_timer <= 0.0:
-		if not ball.is_held:
-			ball.start_recall(self)
-			recall_cd_timer = shot_params.recall_cooldown
-			AudioManager.play_sfx("recall")
-			GameFeel.spawn_ring(get_parent(), global_position, Color(0.17, 0.90, 0.61), 46.0, 0.22)
+		start_recall()
+
+	# Recogida automatica al caminar cerca del balon tras proyeccion/disparo suave
+	if ball != null and not ball.is_held and not ball.is_recalling and ball._ignore_pickup_timer <= 0.0:
+		if ball.hostile_to_team != "shooter" and global_position.distance_to(ball.global_position) < 42.0:
+			if ball.was_ejected_by_hit or ball.velocity.length() < 260.0:
+				collect_ball()
 
 	# Carga y disparo
-	var can_shoot: bool = ball != null and (ball.is_held and ball.holder == self or global_position.distance_to(ball.global_position) < 92.0)
+	var can_shoot: bool = ball != null and (has_ball or global_position.distance_to(ball.global_position) < 92.0)
 	if input_provider.is_action_pressed() and can_shoot:
 		if not is_charging:
 			is_charging = true
 			charge_time = 0.0
 			if not ball.is_held:
-				ball.attach_to(self)
+				collect_ball()
 		charge_time = minf(shot_params.max_charge_time, charge_time + delta)
 		charge_changed.emit(charge_time / shot_params.max_charge_time)
 	elif is_charging:

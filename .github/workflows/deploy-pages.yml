@@ -40,9 +40,12 @@ jobs:
       - name: Import project & export Web build (single-threaded)
         run: |
           mkdir -p build/web
+          ls -lh "$HOME/.local/share/godot/export_templates/${GODOT_TEMPLATES_DIR}"/web_*
           godot --headless --path . --import --quit
-          godot --headless --path . --export-release "Web" build/web/index.html
+          godot --headless --path . --export-release "Web" "$(pwd)/build/web/index.html"
+          test -f build/web/index.html
           touch build/web/.nojekyll
+          ls -lh build/web
 
       - name: Publish static build to gh-pages branch
         run: |

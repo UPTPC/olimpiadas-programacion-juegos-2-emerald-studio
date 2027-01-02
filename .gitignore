@@ -4,7 +4,6 @@
 
 # Godot-specific ignores
 *.translation
-export_presets.cfg
 exports/
 build/
 

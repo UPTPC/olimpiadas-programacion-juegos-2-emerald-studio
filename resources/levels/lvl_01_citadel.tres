@@ -9,10 +9,10 @@
 script = ExtResource("1_ld")
 id = "lvl_01_citadel"
 index = 0
-title = "Ciudadela Esmeralda"
-subtitle = "Vitrales Antiguos y Niebla"
+title = "Campo Base — Ciudadela Esmeralda"
+subtitle = "Actos 1–3 y Arena del Guardián"
 is_versus = false
-scene_path = "res://scenes/levels/campaign/level_01_citadel.tscn"
+scene_path = "res://scenes/levels/level_01_campo_base.tscn"
 palette = ExtResource("2_p")
 boss_data = ExtResource("3_b")
 shot_params = ExtResource("4_s")

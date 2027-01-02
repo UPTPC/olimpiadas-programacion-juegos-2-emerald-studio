@@ -15,6 +15,9 @@ var _banner_label: Label
 var _mode_label: Label
 var _timer_label: Label
 var _p2_bar: ProgressBar
+var _critical_box: PanelContainer
+var _critical_label: Label
+var _critical_sub: Label
 
 func _ready() -> void:
 	layer = 20
@@ -143,6 +146,34 @@ func _ready() -> void:
 	_banner_label.modulate.a = 0.0
 	root.add_child(_banner_label)
 
+	# Panel de contador critico de 10 s (prueba toggleable con F10)
+	_critical_box = PanelContainer.new()
+	_critical_box.set_anchors_preset(Control.PRESET_CENTER_TOP)
+	_critical_box.offset_left = -190
+	_critical_box.offset_right = 190
+	_critical_box.offset_top = 86
+	_critical_box.add_theme_stylebox_override("panel", UIStyle.make_panel_style(UIStyle.CRIMSON, Color(0.14, 0.03, 0.05, 0.9)))
+	_critical_box.visible = false
+	root.add_child(_critical_box)
+
+	var crit_v := VBoxContainer.new()
+	crit_v.alignment = BoxContainer.ALIGNMENT_CENTER
+	crit_v.add_theme_constant_override("separation", 2)
+	_critical_box.add_child(crit_v)
+
+	_critical_label = Label.new()
+	_critical_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_critical_label.add_theme_font_size_override("font_size", 24)
+	_critical_label.add_theme_color_override("font_color", UIStyle.CRIMSON)
+	crit_v.add_child(_critical_label)
+
+	_critical_sub = Label.new()
+	_critical_sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_critical_sub.add_theme_font_size_override("font_size", 11)
+	_critical_sub.add_theme_color_override("font_color", UIStyle.GOLD)
+	_critical_sub.text = "¡RECUPERA EL BALÓN O REGRESAS AL CHECKPOINT! [F10]"
+	crit_v.add_child(_critical_sub)
+
 func set_mode_info(mode_txt: String, title_txt: String) -> void:
 	_mode_label.text = mode_txt
 	_center_label.text = title_txt
@@ -185,6 +216,14 @@ func show_banner(text: String, col: Color = UIStyle.GOLD) -> void:
 	_banner_label.modulate.a = 1.0
 	var tw := create_tween()
 	tw.tween_property(_banner_label, "modulate:a", 0.0, 1.4).set_delay(0.55)
+
+func set_critical_countdown(active: bool, seconds_left: float, rule_enabled: bool = true) -> void:
+	if _critical_box == null:
+		return
+	_critical_box.visible = active and rule_enabled
+	if _critical_box.visible:
+		_critical_label.text = "RECUPERA: %.1fs" % maxf(0.0, seconds_left)
+		_critical_label.add_theme_color_override("font_color", Color(1.0, 0.25, 0.35) if seconds_left <= 3.5 else UIStyle.GOLD)
 
 func _make_bar(fill_color: Color, height_px: int) -> ProgressBar:
 	var bar := ProgressBar.new()

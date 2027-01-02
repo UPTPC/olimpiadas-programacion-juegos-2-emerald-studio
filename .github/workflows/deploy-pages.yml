@@ -1,9 +1,9 @@
-name: Deploy Godot Web to gh-pages
+name: Deploy Godot Web to produccion
 
 on:
   push:
     branches:
-      - produccion
+      - avance
   workflow_dispatch:
 
 permissions:
@@ -47,14 +47,14 @@ jobs:
           touch build/web/.nojekyll
           ls -lh build/web
 
-      - name: Publish static build to gh-pages branch
+      - name: Publish static build to produccion branch
         run: |
           cd build/web
-          git init -b gh-pages
+          git init -b produccion
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
           git commit -m "deploy: build Web Godot ${GODOT_VERSION} (${GITHUB_SHA::7})"
-          git push --force "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" gh-pages
+          git push --force "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" produccion
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
